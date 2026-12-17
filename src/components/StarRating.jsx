@@ -26,19 +26,19 @@ export default function StarRating({ initialRating, justDisplayStars }) {
               name="rating"
               value={currentRating}
               onClick={() => {
-                !justDisplayStars && setRating(currentRating);
+                if (!justDisplayStars) setRating(currentRating);
               }}
               required
             />
             <FaStar
-              role={!justDisplayStars && "button"}
+              role={!justDisplayStars ? "button" : undefined}
               aria-describedby="Star"
               aria-pressed="false"
-              className={!justDisplayStars && ratingStyle.star}
+              className={!justDisplayStars ? ratingStyle.star : undefined}
               size={30}
               color={currentRating <= (hover || rating) ? "#ffc107" : "#e4e5e9"}
               onMouseEnter={() => {
-                !justDisplayStars && setHover(currentRating);
+                if (!justDisplayStars) setHover(currentRating);
               }}
               onMouseLeave={() => setHover(null)}
             />

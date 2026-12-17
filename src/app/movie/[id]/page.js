@@ -1,5 +1,6 @@
 import { sql } from "@vercel/postgres";
-import { currentUser, SignInButton, SignUpButton } from "@clerk/nextjs";
+import { currentUser } from "@clerk/nextjs/server";
+import { SignInButton, SignUpButton } from "@clerk/nextjs";
 import { notFound } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import Image from "next/image";
@@ -8,10 +9,12 @@ import SubmitReviewButton from "@/components/SubmitReviewButton";
 import EditReview from "@/components/EditReview";
 import movieStyle from "@/styles/movie.module.css";
 
-export default async function Movie({ params }) {
+export default async function Movie({ params, searchParams }) {
+  const resolvedParams = await params;
+
   const user = await currentUser();
   const apiKey = process.env.TMDB_API_KEY;
-  const movieID = params.id;
+  const movieID = resolvedParams.id;
   let movie;
   let isMovieBackground = false;
   let moviePosterSrc = `/images/image-not-found.png`;
@@ -67,7 +70,7 @@ export default async function Movie({ params }) {
   }
 
   // Validate reviews on refresh
-  revalidatePath(`/movie/${movieID}`);
+  //revalidatePath(`/movie/${movieID}`);
 
   return (
     <main className={movieStyle.page}>
@@ -81,6 +84,7 @@ export default async function Movie({ params }) {
             width={1280}
             height={720}
             alt={`${movie.title} background`}
+            unoptimized
           />
         </>
       )}
@@ -97,7 +101,15 @@ export default async function Movie({ params }) {
       </div>
 
       <div className={movieStyle.info_container}>
-        <Image aria-label="movie image" className={movieStyle.poster} src={moviePosterSrc} width={400} height={598} alt={`${movie.title} poster`} />
+        <Image
+          aria-label="movie image"
+          className={movieStyle.poster}
+          src={moviePosterSrc}
+          width={400}
+          height={598}
+          alt={`${movie.title} poster`}
+          unoptimized
+        />
         <div className={movieStyle.info_text_container}>
           <h3 aria-label="rating" className={movieStyle.subheading}>
             Our Rating:
@@ -148,7 +160,12 @@ export default async function Movie({ params }) {
               <p aria-label="Posted">Posted: {review.review_date.toLocaleString("en-GB")}</p>
               {user && user?.id === review.user_id && (
                 <div className={movieStyle.edit_review_container}>
-                  <EditReview review_id={review.review_id} movie_id={movieID} currentRating={review.rating} currentReview={review.review_text} />
+                  <EditReview
+                    review_id={review.review_id}
+                    movie_id={movieID}
+                    currentRating={review.rating}
+                    currentReview={review.review_text}
+                  />
                 </div>
               )}
             </div>

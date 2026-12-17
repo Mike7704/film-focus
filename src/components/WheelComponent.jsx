@@ -53,7 +53,13 @@ export default function WheelComponent() {
           }}
         />
         <p className={wheelStyle.result}>{result}</p>
-        <button role="button" aria-describedby="SPIN" aria-pressed="false" className={wheelStyle.buttonSpin} onClick={handleSpinClick}>
+        <button
+          role="button"
+          aria-describedby="SPIN"
+          aria-pressed="false"
+          className={wheelStyle.buttonSpin}
+          onClick={handleSpinClick}
+        >
           SPIN
         </button>
       </div>
@@ -71,7 +77,13 @@ export default function WheelComponent() {
             placeholder="Enter movie name"
             required
           />
-          <button role="button" aria-describedby="add movie" aria-pressed="false" className={wheelStyle.buttonAdd} type="submit">
+          <button
+            role="button"
+            aria-describedby="add movie"
+            aria-pressed="false"
+            className={wheelStyle.buttonAdd}
+            type="submit"
+          >
             Add Movie
           </button>
         </form>

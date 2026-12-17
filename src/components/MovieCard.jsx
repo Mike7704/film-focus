@@ -17,6 +17,7 @@ export default function MovieCard({ movie }) {
         width={185}
         height={250}
         alt={`${movie.title} poster`}
+        unoptimized
       />
       <div className={movieCardStyle.text_container}>
         <p aria-label="Movie title" className="text-xl">

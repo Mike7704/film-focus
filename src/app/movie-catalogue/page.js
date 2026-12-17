@@ -6,24 +6,29 @@ import ChangePage from "@/components/ChangePage";
 import catalogueStyle from "@/styles/catalogue.module.css";
 
 export default async function Catalogue({ searchParams }) {
+  const params = await searchParams;
   const apiKey = process.env.TMDB_API_KEY;
   let response;
   let moviesData;
   let pageNum = 1;
 
-  if (searchParams.page) {
-    pageNum = searchParams.page;
+  if (params.page) {
+    pageNum = params.page;
   }
 
   try {
-    if (searchParams.query) {
-      response = await fetch(`https://api.themoviedb.org/3/search/movie?query=${searchParams.query}&page=${pageNum}&api_key=${apiKey}`);
-    } else if (searchParams.genreID) {
+    if (params.query) {
       response = await fetch(
-        `https://api.themoviedb.org/3/discover/movie?language=en-US&sort_by=popularity.desc&with_genres=${searchParams.genreID}&page=${pageNum}&api_key=${apiKey}`
+        `https://api.themoviedb.org/3/search/movie?query=${params.query}&page=${pageNum}&api_key=${apiKey}`,
+      );
+    } else if (params.genreID) {
+      response = await fetch(
+        `https://api.themoviedb.org/3/discover/movie?language=en-US&sort_by=popularity.desc&with_genres=${params.genreID}&page=${pageNum}&api_key=${apiKey}`,
       );
     } else {
-      response = await fetch(`https://api.themoviedb.org/3/trending/movie/day?language=en-US&page=${pageNum}&api_key=${apiKey}`);
+      response = await fetch(
+        `https://api.themoviedb.org/3/trending/movie/day?language=en-US&page=${pageNum}&api_key=${apiKey}`,
+      );
     }
     if (!response.ok) {
       throw new Error("Failed to fetch movie data");
@@ -48,7 +53,7 @@ export default async function Catalogue({ searchParams }) {
           </div>
         ))}
       </div>
-      <ChangePage currentPage={pageNum} totalPages={totalPages} query={searchParams.query} genreID={searchParams.genreID} />
+      <ChangePage currentPage={pageNum} totalPages={totalPages} query={params.query} genreID={params.genreID} />
     </main>
   );
 }
